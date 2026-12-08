@@ -37,6 +37,7 @@ public partial class Plugin : IBarotraumaPlugin {
         _harmonyProvider = PluginServiceProvider.GetService<IHarmonyProvider>();
         
         new AfflictionApplicationModification(this).Go();
+        new ContainerModification(this).Go();
 
         Config.RegisterConfigs();
 
