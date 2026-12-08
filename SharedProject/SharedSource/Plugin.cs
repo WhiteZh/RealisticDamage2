@@ -12,6 +12,12 @@ public partial class Plugin : IBarotraumaPlugin {
     private ISettingsService? _settingsService = null;
     internal ISettingsService SettingsService => _settingsService ?? throw new InvalidOperationException("plugin not yet loaded");
 
+    private ISimpleHookService? _hookService = null;
+    internal ISimpleHookService HookService => _hookService ?? throw new InvalidOperationException("plugin not yet loaded");
+
+    private IHarmonyProvider? _harmonyProvider = null;
+    internal IHarmonyProvider HarmonyProvider => _harmonyProvider ?? throw new InvalidOperationException("plugin not yet loaded");
+
     internal readonly PluginLogger Logger;
 
     public readonly PluginConfig Config;
@@ -26,6 +32,8 @@ public partial class Plugin : IBarotraumaPlugin {
 
         _debugConsole = PluginServiceProvider.GetService<IDebugConsole>();
         _settingsService = PluginServiceProvider.GetService<ISettingsService>();
+        _hookService = PluginServiceProvider.GetService<ISimpleHookService>();
+        _harmonyProvider = PluginServiceProvider.GetService<IHarmonyProvider>();
 
         Config.RegisterConfigs();
 
