@@ -41,6 +41,7 @@ public partial class Plugin : IBarotraumaPlugin {
         new HumanDerivedSpeciesDamageModifierModification(this).Go();
         new HumanDerivedSpeciesVitalityMultiplierModification(this).Go();
         new WeaponReloadModification(this).Go();
+        new WeaponStatModification(this).Go();
 
         Config.RegisterConfigs();
 
