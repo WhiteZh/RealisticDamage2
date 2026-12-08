@@ -42,38 +42,46 @@ public partial class Plugin : IBarotraumaPlugin {
     }
 
 
-    internal class PluginLogger(Plugin plugin) {
+    internal sealed class PluginLogger(Plugin plugin) {
+        public readonly Plugin Plugin = plugin;
+        
         public void Log(String message, Color? color = null) {
-            plugin.DebugConsole.NewMessage(message, color);
+            Plugin.DebugConsole.NewMessage(message, color);
         }
 
         public void LogStrongImportant(String message) {
-            plugin.DebugConsole.NewMessage(message, Color.Lime);
+            Plugin.DebugConsole.NewMessage(message, Color.Lime);
         }
 
         public void LogWeakImportant(String message) {
-            plugin.DebugConsole.NewMessage(message, Color.LimeGreen);
+            Plugin.DebugConsole.NewMessage(message, Color.LimeGreen);
         }
 
         public void LogError(String message, Exception? exception = null) {
-            plugin.DebugConsole.ThrowError(message, exception);
+            Plugin.DebugConsole.ThrowError(message, exception);
         }
 
         public void LogWarning(String message) {
-            plugin.DebugConsole.AddWarning(message);
+            Plugin.DebugConsole.AddWarning(message);
         }
 
         public void LogDebug(String message) {
-            plugin.DebugConsole.NewMessage(message, Color.Purple);
+            Plugin.DebugConsole.NewMessage(message, Color.Purple);
         }
     }
 
-    public class PluginConfig(Plugin plugin) {
+    public sealed class PluginConfig {
+        public readonly Plugin Plugin;
+
         private readonly static SettingIsAllowedToSetDelegate ServerAuthoritySettingIsAllowedToSet =
             (setting, client) => client == null || client.Permissions.HasFlag(ClientPermissions.ConsoleCommands);
 
+        internal PluginConfig(Plugin plugin) {
+            Plugin = plugin;
+        }
+
         internal void RegisterConfigs() {
-            plugin.SettingsService.RegisterSetting(
+            Plugin.SettingsService.RegisterSetting(
                 new BooleanSetting(
                     $"{nameof(RealisticDamage2)}.{nameof(HumanDerivedSpeciesDamageModifierModificationLogProcessing)}".ToIdentifier(),
                     false,
@@ -85,7 +93,7 @@ public partial class Plugin : IBarotraumaPlugin {
                 }
             );
 
-            plugin.SettingsService.RegisterSetting(
+            Plugin.SettingsService.RegisterSetting(
                 new BooleanSetting(
                     $"{nameof(RealisticDamage2)}.{nameof(HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing)}".ToIdentifier(),
                     false,
@@ -97,7 +105,7 @@ public partial class Plugin : IBarotraumaPlugin {
                 }
             );
 
-            plugin.SettingsService.RegisterSetting(
+            Plugin.SettingsService.RegisterSetting(
                 new BooleanSetting(
                     $"{nameof(RealisticDamage2)}.{nameof(AfflictionApplicationModificationLogApplication)}".ToIdentifier(),
                     false,
@@ -113,7 +121,7 @@ public partial class Plugin : IBarotraumaPlugin {
 
         public Boolean HumanDerivedSpeciesDamageModifierModificationLogProcessing {
             get {
-                var setting = plugin.SettingsService.RetrieveSetting<BooleanSetting>(
+                var setting = Plugin.SettingsService.RetrieveSetting<BooleanSetting>(
                     $"{nameof(RealisticDamage2)}.{nameof(HumanDerivedSpeciesDamageModifierModificationLogProcessing)}".ToIdentifier()
                 );
 
@@ -123,7 +131,7 @@ public partial class Plugin : IBarotraumaPlugin {
 
         public Boolean HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing {
             get {
-                var setting = plugin.SettingsService.RetrieveSetting<BooleanSetting>(
+                var setting = Plugin.SettingsService.RetrieveSetting<BooleanSetting>(
                     $"{nameof(RealisticDamage2)}.{nameof(HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing)}".ToIdentifier()
                 );
 
@@ -133,7 +141,7 @@ public partial class Plugin : IBarotraumaPlugin {
 
         public Boolean AfflictionApplicationModificationLogApplication {
             get {
-                var setting = plugin.SettingsService.RetrieveSetting<BooleanSetting>(
+                var setting = Plugin.SettingsService.RetrieveSetting<BooleanSetting>(
                     $"{nameof(RealisticDamage2)}.{nameof(AfflictionApplicationModificationLogApplication)}".ToIdentifier()
                 );
 
