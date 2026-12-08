@@ -38,6 +38,7 @@ public partial class Plugin : IBarotraumaPlugin {
         
         new AfflictionApplicationModification(this).Go();
         new ContainerModification(this).Go();
+        new HumanDerivedSpeciesDamageModifierModification(this).Go();
 
         Config.RegisterConfigs();
 
