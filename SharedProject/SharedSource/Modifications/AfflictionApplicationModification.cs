@@ -1,5 +1,6 @@
 ﻿using System.Collections.Immutable;
 using Barotrauma;
+using HarmonyLib;
 
 namespace RealisticDamage2.Modifications;
 
@@ -76,6 +77,11 @@ internal sealed class AfflictionApplicationModification(Plugin plugin) {
                 isExecutingApplyDamage.Value = false;
             }
         };
+
+        Plugin.HarmonyProvider.GetHarmony().Patch(
+            original: AccessTools.Method(typeof(CharacterHealth), nameof(CharacterHealth.ApplyDamage)),
+            postfix: new(typeof(CharacterHealthApplyDamagePatch), nameof(CharacterHealthApplyDamagePatch.Postfix))
+        );
 
         Plugin.Logger.Log($"{nameof(AfflictionApplicationModification)} applied.");
 #endif
