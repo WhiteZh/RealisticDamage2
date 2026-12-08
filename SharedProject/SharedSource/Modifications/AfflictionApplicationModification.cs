@@ -48,7 +48,7 @@ internal sealed class AfflictionApplicationModification(Plugin plugin) {
         // });
 
         ThreadLocal<Boolean> isExecutingApplyDamage = new(() => false);
-        CharacterHealthApplyDamagePatch.ApplyDamagePostfixDelegates += (instance, hitLimb, attackResult, allowStacking, recalculateVitality) => {
+        CharacterHealthApplyDamagePatch.PostfixDelegates += (instance, hitLimb, attackResult, allowStacking, recalculateVitality) => {
             if (isExecutingApplyDamage.Value) {
                 return;
             }
@@ -82,7 +82,7 @@ internal sealed class AfflictionApplicationModification(Plugin plugin) {
     }
 
     private static class CharacterHealthApplyDamagePatch {
-        public delegate void ApplyDamagePostfixDelegate(
+        public delegate void PostfixDelegate(
             CharacterHealth __instance,
             Limb hitLimb,
             AttackResult attackResult,
@@ -90,18 +90,18 @@ internal sealed class AfflictionApplicationModification(Plugin plugin) {
             bool recalculateVitality
         );
 
-        public static ApplyDamagePostfixDelegate? ApplyDamagePostfixDelegates;
+        public static PostfixDelegate? PostfixDelegates;
 
         private readonly static ThreadLocal<Boolean> IsExecutingApplyDamage = new(() => false);
 
-        public static void ApplyDamagePostfix(
+        public static void Postfix(
             CharacterHealth __instance,
             Limb hitLimb,
             AttackResult attackResult,
             bool allowStacking,
             bool recalculateVitality
         ) {
-            ApplyDamagePostfixDelegates?.Invoke(__instance, hitLimb, attackResult, allowStacking, recalculateVitality);
+            PostfixDelegates?.Invoke(__instance, hitLimb, attackResult, allowStacking, recalculateVitality);
         }
     }
 }
