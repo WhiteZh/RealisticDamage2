@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPackage name="%ModName%">
-  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+    <Item file="%ModDir%/Content/Items/Weapons/railgun.xml"/>
+    <Item file="%ModDir%/Content/Items/Weapons/flakcannon.xml"/>
+    <Text file="%ModDir%/Content/Localization/english.xml"/>
+    <PluginInfo file="%ModDir%/PluginInfo.xml"/>
 </ContentPackage>
