@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Items>
+  <Override>
+    <Item category="Weapon" hideinmenus="true" identifier="gravityshelleffect" name="__gravityshelleffect__" scale="0.3" sonarsize="1">
+      <Sprite color="0,0,0,255" depth="0.55" sourcerect="143,414,113,9" texture="Content/Items/Weapons/weapons_new.png" />
+      <Body density="10" gravityscale="0" radius="50" />
+      <Projectile characterusable="false" damagedoors="true" impulsespread="0.5" launchimpulse="0.0">
+        <StatusEffect target="This" type="OnSpawn">
+          <sound file="Content/Items/Weapons/GRAVITYSHELLS_boom.ogg" range="50000" type="OnUse" volume="2" />
+          <!-- initial "explosion" -->
+          <ParticleEmitter anglemax="360" anglemin="0" distancemax="150" distancemin="0" particle="cyborgammotracer" particleamount="25" scalemax="2.5" scalemin="1" velocitymax="0" velocitymin="-50" />
+          <ParticleEmitter anglemax="360" anglemin="0" distancemax="0" distancemin="0" particle="gravityshellfx" particleamount="100" scalemax="1" scalemin="0.1" />
+          <!-- just camera shake and some particles-->
+          <Explosion camerashake="50.0" flames="false" force="0.0" range="1000.0" smoke="false" sparks="false" structuredamage="0" underwaterbubble="false" />
+        </StatusEffect>
+        <!-- sound and effects for a duration -->
+        <StatusEffect duration="2" stackable="false" target="This" type="OnSpawn">
+          <ParticleEmitter particle="gravityshellfx" particlespersecond="15" />
+        </StatusEffect>
+        <StatusEffect stackable="false" target="This" type="Always">
+          <sound file="Content/Items/Weapons/GRAVITYSHELLS_loop.ogg" loop="true" range="10000.0" volume="2" />
+        </StatusEffect>
+        <!-- a 2 second lifetime after being fired -->
+        <StatusEffect delay="2" stackable="false" target="This" type="OnNotContained">
+          <Explosion camerashake="80.0" camerashakerange="10000" decal="explosion" decalsize="0.8" force="80" itemdamage="100" penetration="0.75" range="300.0" severlimbsprobability="0.75" structuredamage="100">
+            <Affliction identifier="internaldamage" strength="300" />
+            <Affliction identifier="stun" strength="12" />
+          </Explosion>
+          <sound dontmuffle="true" file="Content/Items/Weapons/GRAVITYSHELLS_explosion.ogg" range="50000" volume="2" />
+          <Remove />
+        </StatusEffect>
+      </Projectile>
+      <!--Apply force towards the center, affecting creatures, humans and items -->
+      <TriggerComponent distancebasedforce="false" force="500" radius="3000" triggeredby="Creature,Human,Item" />
+      <TriggerComponent distancebasedforce="false" force="10000" radius="3000" triggeredby="Submarine" />
+      <!--Heavily damage entities close to the center-->
+      <TriggerComponent force="0" radius="200" triggeredby="Creature,Human,Item">
+        <Attack>
+          <Affliction identifier="internaldamage" strength="80" />
+          <Affliction identifier="stun" strength="2" />
+        </Attack>
+        <StatusEffect target="This" type="OnActive">
+          <ParticleEmitter anglemax="360" anglemin="0" distancemax="50" distancemin="0" particle="cyborgammotracer" particlespersecond="5" scalemax="2.5" scalemin="1" velocitymax="0" velocitymin="-50" />
+          <sound file="Content/Items/Weapons/GRAVITYSHELLS_damageLoop.ogg" loop="true" range="10000.0" volume="2" />
+        </StatusEffect>
+      </TriggerComponent>
+    </Item>
+  </Override>
+</Items>

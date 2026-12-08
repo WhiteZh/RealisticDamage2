@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <Override>
+    <entitydescription.ek_drumlmg>Some how less accurate than HMG. A clear product of military corruption.</entitydescription.ek_drumlmg>
+    <entitydescription.ek_mini_smg>A simple 10mm SMG for ship and outpost defence, inaccurate and eats through ammo but gets the job done.</entitydescription.ek_mini_smg>
+    <entitydescription.ek_tactical_shotgun>Coalition standard tube-fed shotgun. Holds 8 shells.</entitydescription.ek_tactical_shotgun>
+  </Override>
+</infotexts>

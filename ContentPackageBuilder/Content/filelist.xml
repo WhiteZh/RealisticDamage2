@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Realistic Damage 2.0" modversion="2.6.0" corepackage="False" steamworkshopid="3820055016" gameversion="1.13.4.0">
+  <Item file="%ModDir%/Items/Weapons/railgun.xml" />
+  <Item file="%ModDir%/Items/Weapons/flakcannon.xml" />
+  <Text file="%ModDir%/Localization/english.xml" />
+</contentpackage>

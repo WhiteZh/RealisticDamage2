@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Setting text keys use the XmlConvert-encoded package name: Realistic_x0020_Damage_x0020_2.0. -->
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <Realistic_x0020_Damage_x0020_2.0.AfflictionApplicationModificationLogApplication.DisplayName>RD2 - AfflictionApplicationModificationLogApplication</Realistic_x0020_Damage_x0020_2.0.AfflictionApplicationModificationLogApplication.DisplayName>
+  <Realistic_x0020_Damage_x0020_2.0.AfflictionApplicationModificationLogApplication.DisplayCategory>Realistic Damage 2.0</Realistic_x0020_Damage_x0020_2.0.AfflictionApplicationModificationLogApplication.DisplayCategory>
+  <Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesDamageModifierModificationLogProcessing.DisplayName>RD2 - HumanDerivedSpeciesDamageModifierModificationLogProcessing</Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesDamageModifierModificationLogProcessing.DisplayName>
+  <Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesDamageModifierModificationLogProcessing.DisplayCategory>Realistic Damage 2.0</Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesDamageModifierModificationLogProcessing.DisplayCategory>
+  <Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing.DisplayName>RD2 - HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing</Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing.DisplayName>
+  <Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing.DisplayCategory>Realistic Damage 2.0</Realistic_x0020_Damage_x0020_2.0.HumanDerivedSpeciesVitalityMultiplierModificationLogProcessing.DisplayCategory>
+</infotexts>
