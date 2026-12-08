@@ -2,6 +2,7 @@
 using Barotrauma.Networking;
 using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
+using RealisticDamage2.Modifications;
 
 namespace RealisticDamage2;
 
@@ -34,6 +35,8 @@ public partial class Plugin : IBarotraumaPlugin {
         _settingsService = PluginServiceProvider.GetService<ISettingsService>();
         _hookService = PluginServiceProvider.GetService<ISimpleHookService>();
         _harmonyProvider = PluginServiceProvider.GetService<IHarmonyProvider>();
+        
+        new AfflictionApplicationModification(this).Go();
 
         Config.RegisterConfigs();
 
